@@ -42,6 +42,7 @@ export const experience = [
 export const projects = [
   {
     title: 'Hand-gesture mouse',
+    art: 'hand', // animation in components/ProjectArt.jsx
     subtitle: 'Vision-based computer cursor control and authentication using hand',
     text: 'A virtual mouse driven by a webcam, aimed at assisting people with limited mobility. It tracks the hand in real time and turns gestures into smooth cursor movement on standard hardware.',
     tech: ['Python', 'OpenCV', 'MediaPipe', 'PyAutoGUI', 'WMI'],
@@ -52,6 +53,7 @@ export const projects = [
   },
   {
     title: 'Number plate recognition and parking',
+    art: 'plate', // animation in components/ProjectArt.jsx
     subtitle: 'Automatic number plate recognition and parking prediction system',
     text: 'A college web application that logs vehicles in and out by reading their number plates. It flags unauthorized vehicles and alerts when a guest stays past the 15-minute limit.',
     tech: ['Python', 'OpenCV', 'Machine learning', 'JavaScript', 'Firebase'],
@@ -62,6 +64,7 @@ export const projects = [
   },
   {
     title: 'TheDIVINEcasteR',
+    art: 'channels', // animation in components/ProjectArt.jsx
     subtitle: 'Home for my YouTube channels',
     text: 'A live web app that brings my channels, trending videos and store links together in one place.',
     tech: ['React', 'JavaScript', 'Firebase'],

@@ -6,6 +6,7 @@ const links = [
   ['experience', 'Experience'],
   ['projects', 'Projects'],
   ['skills', 'Skills'],
+  ['games', 'Games'],
   ['contact', 'Contact'],
 ];
 

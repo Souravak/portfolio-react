@@ -1,12 +1,15 @@
 import Navbar from './components/Navbar';
 import Contact from './components/Contact';
-import portrait from './assets/portrait-1100.webp';
-import portraitSmall from './assets/portrait-640.webp';
+import Games from './components/Games';
+import HeroPortrait from './components/HeroPortrait';
+import ProjectArt from './components/ProjectArt';
+import useMotion from './useMotion';
 import { profile, experience, projects, skills, socials } from './data';
 
 const external = { target: '_blank', rel: 'noreferrer' };
 
 export default function App() {
+  const [motion, toggleMotion] = useMotion();
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -29,17 +32,7 @@ export default function App() {
               <a className="button" href={profile.resume} {...external}>Resume</a>
             </div>
           </div>
-          <div className="portrait">
-            <img
-              src={portrait}
-              srcSet={`${portraitSmall} 640w, ${portrait} 1100w`}
-              sizes="(max-width: 860px) 92vw, 560px"
-              width="1100"
-              height="966"
-              alt="Sourav in a grey hoodie and black glasses, holding up a wristwatch"
-              fetchPriority="high"
-            />
-          </div>
+          <HeroPortrait motion={motion} onToggleMotion={toggleMotion} />
         </section>
 
         <section id="experience" className="wrap">
@@ -66,6 +59,7 @@ export default function App() {
           <div className="projects">
             {projects.map((project) => (
               <article key={project.title} className="project">
+                <ProjectArt name={project.art} />
                 <h3>{project.title}</h3>
                 <p className="role">{project.subtitle}</p>
                 <p>{project.text}</p>
@@ -90,6 +84,8 @@ export default function App() {
             ))}
           </dl>
         </section>
+
+        <Games />
 
         <Contact />
       </main>
