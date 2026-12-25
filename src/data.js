@@ -39,6 +39,42 @@ export const experience = [
   },
 ];
 
+// `scene` picks the animation in components/HomeServer.jsx
+export const homeServer = {
+  title: 'Phoenix home server',
+  subtitle: 'A self-hosted Ubuntu server, built and run by me',
+  text: 'Phoenix runs my own websites and Python tools from home. I can manage it from anywhere, without opening a single port to the internet.',
+  tech: ['Ubuntu Server', 'Nginx', 'Cloudflare Tunnel', 'Cloudflare Access', 'OpenSSH', 'Python'],
+  link: { label: 'Read the setup notes', href: 'https://github.com/Souravak/phoenixserver.space' },
+  features: [
+    {
+      scene: 'tunnel',
+      title: 'No open ports',
+      text: 'The server opens an outbound Cloudflare Tunnel, and Nginx serves the sites behind it. No inbound ports are exposed to the internet.',
+    },
+    {
+      scene: 'signin',
+      title: 'Zero Trust sign-in',
+      text: 'Remote SSH goes through Cloudflare Access with multi-factor sign-in. Admin and everyday accounts are separate, each with only the access it needs.',
+    },
+    {
+      scene: 'dashboard',
+      title: 'Live dashboard',
+      text: 'An installable web app shows CPU, memory, storage, temperature and uptime, refreshed every five seconds.',
+    },
+    {
+      scene: 'sleep',
+      title: 'Sleeps when idle',
+      text: 'The server shuts itself down when nobody is using it. Visitors get a friendly offline page until it is back.',
+    },
+    {
+      scene: 'email',
+      title: 'Daily email',
+      text: 'A small Python app picks a greeting for the time of day, adds a quote, and emails it to each person on the list.',
+    },
+  ],
+};
+
 export const projects = [
   {
     title: 'Hand-gesture mouse',
@@ -76,5 +112,5 @@ export const skills = [
   { group: 'Frontend', items: ['React', 'JavaScript (ES6)', 'HTML5', 'CSS3'] },
   { group: 'Backend', items: ['Django', 'Python', 'REST APIs'] },
   { group: 'Databases', items: ['SQL', 'PostgreSQL', 'MongoDB', 'Firebase'] },
-  { group: 'DevOps', items: ['Kubernetes', 'Microsoft Azure'] },
+  { group: 'DevOps', items: ['Kubernetes', 'Microsoft Azure', 'Ubuntu Server', 'Nginx', 'Cloudflare'] },
 ];

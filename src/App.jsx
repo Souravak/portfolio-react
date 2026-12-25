@@ -1,6 +1,7 @@
 import Navbar from './components/Navbar';
 import Contact from './components/Contact';
 import Games from './components/Games';
+import HomeServer from './components/HomeServer';
 import HeroPortrait from './components/HeroPortrait';
 import ProjectArt from './components/ProjectArt';
 import useMotion from './useMotion';
@@ -56,6 +57,7 @@ export default function App() {
 
         <section id="projects" className="wrap">
           <h2>Projects</h2>
+          <HomeServer motion={motion} />
           <div className="projects">
             {projects.map((project) => (
               <article key={project.title} className="project">
