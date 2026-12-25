@@ -1,0 +1,141 @@
+:root {
+  --bg: #1e1e1e;
+  --surface: #292928;
+  --line: #474642;
+  --field-line: #85837b;
+  --text: #f4f3ee;
+  --muted: #bebbb1;
+  --accent: #ffe81a;
+  --on-accent: #1e1e1e;
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --nav-height: 4.25rem;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 var(--body);
+}
+
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 750; line-height: 1.02; letter-spacing: -0.025em; }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+h3 { font-size: 1.4rem; font-weight: 650; line-height: 1.2; }
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.accent { color: var(--accent); }
+.nowrap { white-space: nowrap; }
+main > section:not(.hero) { padding-block: clamp(3.5rem, 8vw, 6rem); }
+
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 20; padding: 0.5rem 1rem; background: var(--accent); color: var(--on-accent); }
+.skip:focus { top: 0.75rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid var(--text);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text);
+  font: 600 1rem/1.4 var(--body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.button:hover { background: var(--text); color: var(--bg); }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.button.primary:hover { background: var(--text); border-color: var(--text); }
+.button:disabled { opacity: 0.6; cursor: progress; }
+
+/* Navbar */
+.navbar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+.navbar-inner { display: flex; align-items: center; justify-content: space-between; height: var(--nav-height); }
+.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--text); font: 650 1.15rem var(--display); text-decoration: none; }
+.navbar nav { display: flex; gap: 1.75rem; }
+.navbar nav a { padding-block: 0.5rem; border-bottom: 2px solid transparent; color: var(--text); text-decoration: none; }
+.navbar nav a:hover { color: var(--accent); }
+.navbar nav a[aria-current] { color: var(--accent); border-color: var(--accent); }
+.menu-button { display: none; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--field-line); border-radius: 0.5rem; background: none; color: var(--text); font: 600 1rem var(--body); cursor: pointer; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1fr minmax(0, 35rem); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem); }
+.hero-stack { margin-top: 1.25rem; font: 500 1.35rem/1.35 var(--display); }
+.lead { max-width: 34rem; margin-top: 1rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.portrait { position: relative; padding-inline: 1rem; }
+.portrait::before { content: ''; position: absolute; inset: 22% 0 0; border-radius: 1rem; background: var(--accent); }
+.portrait img { position: relative; width: 100%; }
+
+/* Experience */
+.jobs { margin-top: 2rem; }
+.job { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem 3rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+.job-side { display: grid; gap: 0.75rem; align-content: start; color: var(--muted); }
+.job-side img { width: 10rem; border-radius: 0.5rem; }
+.job p { max-width: 42rem; }
+.role { margin-top: 0.25rem; color: var(--muted); }
+.role + p { margin-top: 0.75rem; }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; margin-block: 2rem; }
+.project { display: flex; flex-direction: column; align-items: flex-start; padding: 1.75rem; border-radius: 0.75rem; background: var(--surface); }
+.project .tech { margin-block: 1rem 1.25rem; color: var(--muted); font-size: 0.9375rem; }
+.project > a { margin-top: auto; font-weight: 600; }
+
+/* Skills */
+.skills { margin-top: 2rem; }
+.skills > div { display: grid; grid-template-columns: 12rem 1fr; gap: 0.25rem 3rem; align-items: baseline; padding-block: 1rem; border-top: 1px solid var(--line); }
+.skills dt { color: var(--muted); }
+.skills dd { font: 550 1.35rem/1.35 var(--display); }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2.5rem 4rem; }
+.contact h2 + p { max-width: 26rem; margin-block: 1rem; }
+.contact a { overflow-wrap: anywhere; }
+.contact form { display: flex; flex-direction: column; align-items: flex-start; }
+.contact label { margin-bottom: 0.4rem; font-weight: 600; }
+.contact input, .contact textarea { width: 100%; margin-bottom: 1.25rem; padding: 0.75rem 0.9rem; border: 1px solid var(--field-line); border-radius: 0.5rem; background: var(--surface); color: var(--text); font: inherit; }
+.contact textarea { resize: vertical; }
+.form-status { min-height: 1.6em; margin-top: 1rem; }
+.form-status.error { color: #ffb4a6; }
+
+/* Footer */
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); }
+.footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.footer a { color: var(--text); }
+
+@media (max-width: 860px) {
+  .hero, .contact { grid-template-columns: 1fr; }
+  .portrait { max-width: 35rem; }
+}
+
+@media (max-width: 720px) {
+  .menu-button { display: block; }
+  .navbar nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0; padding: 0.5rem 1.25rem 1rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .navbar nav.open { display: flex; }
+  .navbar nav a { padding-block: 0.75rem; font-size: 1.15rem; }
+  .navbar nav a[aria-current] { border-color: transparent; }
+  .job, .skills > div { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+}
